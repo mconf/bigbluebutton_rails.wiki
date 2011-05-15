@@ -1,26 +1,26 @@
 The process is the same whether you want to inheriting servers or rooms. This page shows an example for servers only.
 
-* Create a controller that inherits `Bigbluebutton::ServersController`
+At first, create a controller that inherits `Bigbluebutton::ServersController`. In `app/controllers/custom_servers_controller.rb`:
 
-    _app/controllers/custom_servers_controller.rb_
+```ruby
+class CustomServersController < Bigbluebutton::ServersController
+end
+```
 
-        class CustomServersController < Bigbluebutton::ServersController
-        end
+Change your `routes.rb` to use the new controller:
 
-* Change your routes.rb to use the new controller:
+```ruby
+bigbluebutton_routes :default, :controllers => { :servers => 'custom_servers' }
+```
 
-    _config/routes.rb_
+See [routes](https://github.com/mconf/bigbluebutton_rails/blob/master/lib/bigbluebutton_rails/rails/routes.rb) for more information on how to customize your routes.
 
-        bigbluebutton_routes :default, :controllers => { :servers => 'custom_servers' }
+The views for this controller should be at `app/views/custom_servers/`, so you need to move BigbluebuttonRails views to this path:
 
-    See [routes](https://github.com/mconf/bigbluebutton_rails/blob/master/lib/bigbluebutton_rails/rails/routes.rb) for more information on how to customize your routes.
+    mkdir app/views/custom_servers/
+    mv app/views/bigbluebutton/servers/* app/views/custom_servers/
+    rmdir app/views/bigbluebutton/servers/
 
-* Move bigbluebutton_rails views to the new path:
+If you don't have the BigbluebuttonRails views in your application yet, you can generate them with:
 
-        mkdir app/views/custom_servers/
-        mv app/views/bigbluebutton/servers/* app/views/custom_servers/
-        rmdir app/views/bigbluebutton/servers/
-
-    If you don't have the views yet, you can generate them with:
-
-        rails generate bigbluebutton_rails:views
+    rails generate bigbluebutton_rails:views
