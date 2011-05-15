@@ -1,1 +1,3 @@
-Welcome to the bigbluebutton_rails wiki!
+How To's:
+
+* [[How to: Inherit controllers]]
