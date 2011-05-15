@@ -1,0 +1,1 @@
+Welcome to the bigbluebutton_rails wiki!
