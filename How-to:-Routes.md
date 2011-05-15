@@ -1,17 +1,21 @@
 The routes to bigbluebutton_rails can be generated with the helper `bigbluebutton_routes`. See the example below:
 
-    bigbluebutton_routes :default
+```ruby
+bigbluebutton_routes :default
 
-    resources :users do
-      bigbluebutton_routes :room_matchers
-      resources :spaces do
-        bigbluebutton_routes :room_matchers
-      end
-    end
+resources :users do
+  bigbluebutton_routes :room_matchers
+  resources :spaces do
+    bigbluebutton_routes :room_matchers
+  end
+end
+```
 
 The first line generates the default routes. You need to call it at least once to generate the following routes:
 
-    bigbluebutton_routes :default
+```ruby
+bigbluebutton_routes :default
+```
 
 It generates routes scoped with "bigbluebutton". These routes look like:
 
@@ -21,14 +25,18 @@ It generates routes scoped with "bigbluebutton". These routes look like:
 
 You can customize the scope name and also make the routes point to custom controllers.
 
-    bigbluebutton_routes :default, :scope => 'webconference', :controllers => { :servers => 'custom_servers', :rooms => 'custom_rooms' }
-    bigbluebutton_routes :default, :scope => '' # to remove the scope
+```ruby
+bigbluebutton_routes :default, :scope => 'webconference', :controllers => { :servers => 'custom_servers', :rooms => 'custom_rooms' }
+bigbluebutton_routes :default, :scope => '' # to remove the scope
+```
 
 If you customize the controllers as in the first line in the example above, be aware that every route generated with `bigbluebutton_routes` after this will use these controllers!
 
 You may also want shorter routes to access conference rooms. For that, use the option `room_matchers`:
 
-    bigbluebutton_routes :room_matchers
+```ruby
+bigbluebutton_routes :room_matchers
+```
 
 It creates routes to the actions used to access the conference room: "show", "join", "auth", "running", "end", and "invite".
 So you can allow access to webconference rooms using URLs such as:
