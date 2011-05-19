@@ -9,7 +9,7 @@ Here's an example for an application where rooms can belong to users:
     unless bigbluebutton_user.nil?           # there's a logged user
       if room.owner_type == "User"           # the room belongs to a user
         if room.owner.id == current_user.id
-          :moderator                         # join as moderator if current_user is the room owner
+          :moderator                         # join as moderator if current_user owns this room
         else                                 # the current_user is not the owner
           if room.private
             nil                              # ask for a password if the room is private
