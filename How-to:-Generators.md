@@ -17,3 +17,13 @@ All models, controllers and views used are embedded in the gem, but you can repl
 It copies all bigbluebutton_rails views into your application, so you can customize them as you wish.
 
 To change how controllers or models work, you can create classes that extend them. See [[How to: Inherit controllers]].
+
+### Migrating from previous versions
+
+For version >= 0.0.5, bigbluebutton_rails provides a generator to create a database migration to update the gem version.
+
+When you run:
+
+    rails generate bigbluebutton_rails:install 0.0.5
+
+A migration file will be generated to migrate bigbluebutton_rails from 0.0.4 to 0.0.5.
