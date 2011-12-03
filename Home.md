@@ -4,6 +4,10 @@ This wiki contains useful information about the development and usage of `bigblu
 
 For an overview and more information about how the gem works, see [[How It Works]].
 
+### Development and testing:
+
+* [[Testing]] the gem
+
 ### How To's:
 
 * [[How to: Routes]]
