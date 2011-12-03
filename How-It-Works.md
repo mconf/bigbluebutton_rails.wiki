@@ -12,15 +12,15 @@ All methods in the models that trigger any API call are documented with “Trigg
 
 ## RoomsController
 
-### running and end
+**running and end**
 
 These are pretty simple actions. `running` returns a json indicating if the conference is running or not, while `end` ends the meeting.
 
-### join_mobile
+**join_mobile**
 
 This is an action that simply renders a view with a [QR code](http://code.google.com/apis/chart/image/docs/gallery/qr_codes.html) and a link to join the conference from a mobile device. The link and the QR code point to links using the protocol “bigbluebutton://”, so it can be associated with a native mobile application that will open the conference (such as the [Android client for BigBlueButton](https://github.com/mconf/mconf-mobile)).
 
-### join, invite and auth
+**join, invite and auth**
 
 The actions used to redirect a user to join a room are `join` and `invite`, while auth is used by invite to authenticate the user. Basic differences:
 
