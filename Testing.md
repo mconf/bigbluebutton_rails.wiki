@@ -16,7 +16,8 @@ bundle exec rake           # runs everything
 
 In brief, what you'll need is:
 
-* A BBB server, 0.7 or 0.8 (you can test against multiple servers).
+* A BBB server, 0.7 or 0.8 (you can test against multiple servers);
+* The server must be "mobile-enabled".
 
 The first thing you have to do is to configure the `spec/rails_app/features/integration_conf.yml` file (use the `spec/rails_app/features/integration_conf.yml.example`). You can add to it multiple BigBlueButton servers and use the command line to indicate which one should be used.
 
@@ -49,3 +50,9 @@ Using the task in our rakefile, these tags will already be pre-configured. You c
 bundle exec rake SERVER=test-bbb071a
 bundle exec rake SERVER=test-bbb08
 ```
+
+### Integration tests: bot
+
+Some features need **running meetings** in the BBB server to be properly tested. To end a meeting, for example, you first need to have it running. We use the gem [bbbot-ruby](https://github.com/mconf/bbbot-ruby) to add command-line clients (bots) to the meeting. See its README for more information.
+
+The features that use the bot are tagged with `@need-bot`.
