@@ -56,3 +56,16 @@ bundle exec rake SERVER=test-bbb08
 Some features need **running meetings** in the BBB server to be properly tested. To end a meeting, for example, you first need to have it running. We use the gem [bbbot-ruby](https://github.com/mconf/bbbot-ruby) to add command-line clients (bots) to the meeting. See its README for more information.
 
 The features that use the bot are tagged with `@need-bot`.
+
+### Integration tests: BigBlueButton server configurations 
+
+Recommended configurations for the BigBlueButton server to be used in the tests:
+
+In `/var/lib/tomcat6/webapps/bigbluebutton/WEB-INF/classes/bigbluebutton.properties` set:
+
+```
+removeMeetingWhenEnded=false
+defaultMeetingExpireDuration=2
+```
+
+See more at: http://code.google.com/p/bigbluebutton/issues/detail?id=980
