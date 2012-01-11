@@ -12,10 +12,10 @@ class CustomRoomsController < Bigbluebutton::RoomsController
 end
 ```
 
-For rooms, you might want to allow anonymous users to join conferences, so you can't block all the actions. You shouldn't require authentication at least for the actions: `invite` and `auth`. We also recommend not requiring authentication for `running`, so you any user can check whether a meeting is running or not (as done by the views `invite` and `join_wait`).
+For rooms, you might want to allow anonymous users to join conferences, so you can't block all the actions. You shouldn't require authentication at least for the actions: `invite` and `auth`. We also recommend not requiring authentication for `running`, so you any user can check whether a meeting is running or not (as done by the views `invite` and `join_wait`). And also the actions `external` and `external_auth` you might want to unblock so that anonymous users can join external rooms (rooms that were not created by your application, so that are not in the database). 
 
 ```ruby
 class CustomRoomsController < Bigbluebutton::RoomsController
-  before_filter :authenticate_user!, :except => [:invite, :auth, :running]
+  before_filter :authenticate_user!, :except => [:invite, :auth, :running, :external, :external_auth]
 end
 ```
