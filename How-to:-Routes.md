@@ -32,7 +32,7 @@ bigbluebutton_routes :default, :scope => 'webconference', :controllers => { :ser
 bigbluebutton_routes :default, :scope => '' # to remove the scope
 ```
 
-If you customize the controllers as in the first line in the example above, be aware that every route generated with `bigbluebutton_routes` after this will use these controllers!
+If you customize the controllers as in the first line in the example above, be aware that every route generated with `bigbluebutton_routes` after this will use these controllers.
 
 You may also want shorter routes to access conference rooms. For that, use the option `room_matchers`:
 
@@ -42,8 +42,7 @@ resources :users do
 end
 ```
 
-It creates routes to the actions used to access the conference room: "show", "join", "auth", "running", "end", and "invite".
-So you can allow access to webconference rooms using URLs such as:
+It creates routes to the actions used to access a conference room, so you can allow access to webconference rooms using URLs such as:
 
     http://myserver.com/my-community/room-name/join
     http://myserver.com/user-name/room-name/join
