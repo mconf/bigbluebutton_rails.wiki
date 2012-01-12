@@ -19,7 +19,7 @@ In brief, what you'll need is:
 * A BBB server, 0.7 or 0.8 (you can test against multiple servers);
 * The server must be "mobile-enabled".
 
-The first thing you have to do is to configure the `spec/rails_app/features/integration_conf.yml` file (use the `spec/rails_app/features/integration_conf.yml.example`). You can add to it multiple BigBlueButton servers and use the command line to indicate which one should be used.
+The first thing you have to do is to configure the `spec/rails_app/features/config.yml` file (use the `spec/rails_app/features/config.yml.example`). You can add to it multiple BigBlueButton servers and use the command line to indicate which one should be used.
 
 Take the following snippet of a configuration file as an example:
 
