@@ -25,11 +25,10 @@ It generates routes scoped with "bigbluebutton". These routes look like:
     /bigbluebutton/rooms
     /bigbluebutton/rooms/my-room/join
 
-You can customize the scope name and also make the routes point to custom controllers.
+If you want to use custom controllers (see [[How to: Inherit controllers]]) you can pass them with:
 
 ```ruby
-bigbluebutton_routes :default, :scope => 'webconference', :controllers => { :servers => 'custom_servers', :rooms => 'custom_rooms' }
-bigbluebutton_routes :default, :scope => '' # to remove the scope
+bigbluebutton_routes :default, :controllers => { :servers => 'custom_servers', :rooms => 'custom_rooms' }
 ```
 
 If you customize the controllers as in the first line in the example above, be aware that every route generated with `bigbluebutton_routes` after this will use these controllers.
@@ -46,5 +45,25 @@ It creates routes to the actions used to access a conference room, so you can al
 
     http://myserver.com/my-community/room-name/join
     http://myserver.com/user-name/room-name/join
+
+
+The helpers in the gem also offer the possibility to change the scope in which the routes will be created and how the route helpers will be named. For example:
+
+```ruby
+bigbluebutton_routes :default, :scope => 'webconference', :as => 'bigbluebutton' }
+```
+
+Will create routes similar to these:
+
+```
+    bigbluebutton_servers GET    /webconf/servers(.:format)               bigbluebutton/servers#index
+ new_bigbluebutton_server GET    /webconf/servers/new(.:format)           bigbluebutton/servers#new
+edit_bigbluebutton_server GET    /webconf/servers/:id/edit(.:format)      bigbluebutton/servers#edit
+  join_bigbluebutton_room GET    /webconf/rooms/:id/join(.:format)        bigbluebutton/rooms#join
+   new_bigbluebutton_room GET    /webconf/rooms/new(.:format)             bigbluebutton/rooms#new
+                          ...    ...
+```
+
+You can see that URL will be changed to use `webconference` while the helpers will still be named  with`bigbluebutton`. **We do not recommend to change the value of `:as`, use always `bigbluebutton`!** If you change it, the controllers in this gem will fail to find the routes they need and won't work properly.
 
 For more information, see the documentation in the file [routes.rb](https://github.com/mconf/bigbluebutton_rails/blob/master/lib/bigbluebutton_rails/rails/routes.rb).
