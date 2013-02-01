@@ -24,6 +24,6 @@ For version >= 0.0.5, bigbluebutton_rails provides a generator to create a datab
 
 When you run:
 
-    rails generate bigbluebutton_rails:install 0.0.5
+    rails generate bigbluebutton_rails:install 0.0.5 --migration-only
 
 A migration file will be generated to migrate bigbluebutton_rails from 0.0.4 to 0.0.5.
