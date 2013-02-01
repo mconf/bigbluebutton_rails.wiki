@@ -12,7 +12,7 @@ To see all the options that the generator provides, run:
 
 All models, controllers and views used are embedded in the gem, but you can replace or extend them if you need to. There is one generator to help you with that:
 
-      rails generate bigbluebutton_rails:views
+    rails generate bigbluebutton_rails:views
 
 It copies all bigbluebutton_rails views into your application, so you can customize them as you wish.
 
