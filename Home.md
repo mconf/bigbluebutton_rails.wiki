@@ -4,15 +4,17 @@ This wiki contains useful information about the development and usage of `bigblu
 
 For an overview and more information about how the gem works, see [[How It Works]].
 
-### Development and testing:
+### More details:
 
-* [[Testing]] the gem
-
-### How To's:
-
+* [[How recordings work]]
 * [[How to: Routes]]
 * [[How to: Generators]]
 * [[How to: Room permissions and roles]]
 * [[How to: Inherit controllers]]
 * [[How to: Integrate with Devise]]
 * [[How to: Integrate with CanCan]]
+
+### Development and testing:
+
+* [[Testing]] the gem
+
