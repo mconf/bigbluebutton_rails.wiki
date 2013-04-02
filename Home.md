@@ -1,4 +1,4 @@
-This wiki contains useful information about the development and usage of `bigbluebutton_rails`, a ruby gem to integrate [BigBlueButton](http://bigbluebutton.org/) with a [Rails](https://github.com/rails/rails) application. This gem is developed in the project Mconf -- to know more about it visit [mconf.org](http://mconf.org/).
+This wiki contains useful information about the development and usage of `bigbluebutton_rails`, a ruby gem to integrate [BigBlueButton](http://bigbluebutton.org/) (or any custom version of BigBlueButton such as [Mconf-Live](https://code.google.com/p/mconf/wiki/MconfLive)) with a [Rails](https://github.com/rails/rails) application. This gem is developed in the project Mconf -- to know more about it visit [mconf.org](http://mconf.org/).
 
 ### Overview:
 
@@ -17,4 +17,3 @@ For an overview and more information about how the gem works, see [[How It Works
 ### Development and testing:
 
 * [[Testing]] the gem
-
