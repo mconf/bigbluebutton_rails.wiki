@@ -1,14 +1,16 @@
 # Overview
 
-BigbluebuttonRails has two entities: servers and rooms. Servers can have multiple rooms, that belong to a server and can also belong to any other model. You can make a room belong to a user, for example.
+BigbluebuttonRails has three entities: servers, rooms and recordings. Servers can have multiple rooms, that belong to a server and can also belong to any other model (a User, for example). Recordings belong to a room and to a server (the room doesn't need to belong to the same server).
 
-Every server has an associated API object (using the gem bigbluebutton-api-ruby) used to access the BigBlueButton server. The server controller has only the standard CRUD actions defined by Rails.
+Every server has an associated API object (using the gem `bigbluebutton-api-ruby`) used to access the BigBlueButton server. The controller for servers has mostly the standard CRUD actions defined by Rails.
 
-The rooms controller also have the CRUD actions, plus some specific actions to join, end, and check if a meeting is currently running in the room. These extra actions will be explained bellow.
+The controller for rooms also have the CRUD actions, plus some specific actions to join, end, and check if a meeting is currently running in the room. These extra actions will be explained bellow.
 
-A room model has methods to fetch and send information to the BBB server. They are simple API calls, but the “fetch” methods check the response and store data from it, while the “send” methods just make the API call. You can, for example, use `fetch_meeting_info` to get information about the meeting (will trigger the API call getMeetingInfo). The data parsed from the response wil be stored in the model and can be accessed using it’s attributes.
+A room model has methods to fetch and send information to the BBB server. They are simple API calls, but the methods prefixed with `fetch_` check the response and store data from it, while the methods prefixed with `send_` just make the API call. You can, for example, use `fetch_meeting_info` to get information about the meeting (will trigger the API call `getMeetingInfo`). The data parsed from the response will be stored in the model and can be accessed using it's attributes.
 
-All methods in the models that trigger any API call are documented with “Triggers API call” and the API functions that are called. Be aware that they can throw a BigBlueButtonException.
+All methods in the models that trigger any API call are documented with "Triggers API call" and the API functions that are called. Be aware that they can throw a `BigBlueButtonException`.
+
+For information about recordings, check [[How recordings work]].
 
 ## RoomsController
 
