@@ -25,10 +25,23 @@ It generates routes scoped with "bigbluebutton". These routes look like:
     /bigbluebutton/rooms
     /bigbluebutton/rooms/my-room/join
 
+
+You can generate routes for a single controller with:
+
+```ruby
+bigbluebutton_routes :default, :only => 'servers'
+bigbluebutton_routes :default, :only => 'rooms'
+bigbluebutton_routes :default, :only => 'recordings'
+```
+
 If you want to use custom controllers (see [[How to: Inherit controllers]]) you can pass them with:
 
 ```ruby
-bigbluebutton_routes :default, :controllers => { :servers => 'custom_servers', :rooms => 'custom_rooms' }
+bigbluebutton_routes :default, :controllers => {
+  :servers => 'custom_servers',
+  :rooms => 'custom_rooms',
+  :recordings => 'custom_recordings'
+}
 ```
 
 If you customize the controllers as in the first line in the example above, be aware that every route generated with `bigbluebutton_routes` after this will use these controllers.
@@ -50,17 +63,17 @@ It creates routes to the actions used to access a conference room, so you can al
 The helpers in the gem also offer the possibility to change the scope in which the routes will be created and how the route helpers will be named. For example:
 
 ```ruby
-bigbluebutton_routes :default, :scope => 'webconference', :as => 'bigbluebutton' }
+bigbluebutton_routes :default, :scope => 'webconference', :as => 'bigbluebutton'
 ```
 
 Will create routes similar to these:
 
 ```
-    bigbluebutton_servers GET    /webconf/servers(.:format)               bigbluebutton/servers#index
- new_bigbluebutton_server GET    /webconf/servers/new(.:format)           bigbluebutton/servers#new
-edit_bigbluebutton_server GET    /webconf/servers/:id/edit(.:format)      bigbluebutton/servers#edit
-  join_bigbluebutton_room GET    /webconf/rooms/:id/join(.:format)        bigbluebutton/rooms#join
-   new_bigbluebutton_room GET    /webconf/rooms/new(.:format)             bigbluebutton/rooms#new
+    bigbluebutton_servers GET    /webconference/servers(.:format)               bigbluebutton/servers#index
+ new_bigbluebutton_server GET    /webconference/servers/new(.:format)           bigbluebutton/servers#new
+edit_bigbluebutton_server GET    /webconference/servers/:id/edit(.:format)      bigbluebutton/servers#edit
+  join_bigbluebutton_room GET    /webconference/rooms/:id/join(.:format)        bigbluebutton/rooms#join
+   new_bigbluebutton_room GET    /webconference/rooms/new(.:format)             bigbluebutton/rooms#new
                           ...    ...
 ```
 
