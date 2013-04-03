@@ -2,7 +2,7 @@
 
 BigbluebuttonRails has three entities: servers, rooms and recordings. Servers can have multiple rooms, that belong to a server and can also belong to any other model (a User, for example). Recordings belong to a room and to a server (the room doesn't need to belong to the same server).
 
-Every server has an associated API object (using the gem `bigbluebutton-api-ruby`) used to access the BigBlueButton server. The controller for servers has mostly the standard CRUD actions defined by Rails.
+Every server has an associated API object (using the gem [bigbluebutton-api-ruby](http://github.com/mconf/bigbluebutton-api-ruby)) used to access the BigBlueButton server. The controller for servers has mostly the standard CRUD actions defined by Rails.
 
 The controller for rooms also have the CRUD actions, plus some specific actions to join, end, and check if a meeting is currently running in the room. These extra actions will be explained bellow.
 
@@ -45,4 +45,3 @@ Internally, they use the same algorithm:
    * Otherwise:
       * `join` renders the join view, to wait for a moderator before joining the conference. The page will continuously pool the server to check if the meeting is running. When it starts, it redirects the user to the conference.
       * `invite` renders the invite view again and shows a warning informing that the meeting is not running. The user must re-submit the form to try again.
-
