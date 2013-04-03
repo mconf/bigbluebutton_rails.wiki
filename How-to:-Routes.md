@@ -68,7 +68,7 @@ bigbluebutton_routes :default, :scope => 'webconference', :as => 'bigbluebutton'
 
 Will create routes similar to these:
 
-```
+```bash
     bigbluebutton_servers GET    /webconference/servers(.:format)               bigbluebutton/servers#index
  new_bigbluebutton_server GET    /webconference/servers/new(.:format)           bigbluebutton/servers#new
 edit_bigbluebutton_server GET    /webconference/servers/:id/edit(.:format)      bigbluebutton/servers#edit
