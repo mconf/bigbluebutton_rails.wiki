@@ -63,9 +63,9 @@ In this last case, consider that when the user loads the page that shows his rec
 
 # Matching recordings and rooms
 
-When recordings are fetched from a webconference server we need a way to find out to which room they belong. The way BigbluebuttonRails does that is using metadata fields.
+When recordings are fetched from a webconference server we need a way to find out to which room they belong. The way BigbluebuttonRails does that is using the meeting ID.
 
-In short, when a room is created it generates a unique ID saved in its attribute `uniqueid` that will be passed as metadata when the a meeting is created. This unique ID will then be available in all the recordings, so we can use them to find out the room that generated the recording.
+In short, when a room is created it generates a globally unique ID that's stored as it's `meetingID`. This unique ID will be available in all the recordings, so we can use them to find out the room that generated the recording.
 
 This unique ID is a random hash plus a timestamp, a value considered random enough to be always unique across multiple instances of BigbluebuttonRails. You can see how it is generated here: https://github.com/mconf/bigbluebutton_rails/blob/master/app/models/bigbluebutton_room.rb#L387
 
@@ -85,6 +85,8 @@ Since recordings are never automatically removed from the database they can only
 # Important considerations
 
 * When syncing recordings the old ones are not removed, only marked as unavailable.
+
+* Changing the `meetingID` of a room will imply that the recordings that are already in the application will still be there associated to this room, but will be marked as unavailable.
 
 * _"If there are recordings with the same recordID in two different servers, what will happen when recordings are synchronised in the db? Currently the recordID of a recordings is unique, so probably only the first recording will be saved."_
 For now, we assume that recordings will never have duplicated IDs. The ID is a hash (generated from the meetingID) plus a timestamp. To have duplicated recordIDs, two meetings have to start at the exact same time using the same meetingID in two different servers. Possible but very unlikely to happen.
