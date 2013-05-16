@@ -67,7 +67,7 @@ When recordings are fetched from a webconference server we need a way to find ou
 
 In short, when a room is created it generates a globally unique ID that's stored as it's `meetingID`. This unique ID will be available in all the recordings, so we can use them to find out the room that generated the recording.
 
-This unique ID is a random hash plus a timestamp, a value considered random enough to be always unique across multiple instances of BigbluebuttonRails. You can see how it is generated here: https://github.com/mconf/bigbluebutton_rails/blob/master/app/models/bigbluebutton_room.rb#L387
+This unique ID is a random hash plus a timestamp, a value considered random enough to be always unique across multiple instances of BigbluebuttonRails. You can see how it is generated here: https://github.com/mconf/bigbluebutton_rails/blob/master/app/models/bigbluebutton_room.rb#L245
 
 A thread about this has been posted to the `bigbluebutton-dev` mailing list. You can see in it a bit more information about why things are done like this: https://groups.google.com/d/msg/bigbluebutton-dev/Cz9zcPbRZfI/OWXT8gqpi2cJ
 
