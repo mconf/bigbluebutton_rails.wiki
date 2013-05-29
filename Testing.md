@@ -6,10 +6,13 @@ The **integration tests** use cucumber (and rspec) and are found under the folde
 
 There are rake tasks to run the tests:
 
-```
-bundle exec rake spec      # runs all unit tests
-bundle exec rake cucumber  # runs all integration tests
-bundle exec rake           # runs everything
+```bash
+bundle exec rake rails_app:install  # updates the gem in the test application
+bundle exec rake db                 # recreates the test application's database
+
+bundle exec rake spec               # runs all unit tests
+bundle exec rake cucumber           # runs all integration tests
+bundle exec rake                    # runs everything
 ```
 
 ### Integration tests
@@ -38,7 +41,7 @@ servers:
 
 Then run the following command:
 
-```
+```bash
 bundle exec cucumber SERVER=test-server-08 --tags ~@wip
 ```
 
@@ -46,7 +49,7 @@ In cucumber these "tests" are called features. The command above will run all fe
 
 Using the task in our rakefile, these tags will already be pre-configured. You can simply specify the server you want to use. For example:
 
-```
+```bash
 bundle exec rake SERVER=test-bbb071a
 bundle exec rake SERVER=test-bbb08
 ```
