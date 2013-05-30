@@ -8,7 +8,8 @@ There are rake tasks to run the tests:
 
 ```bash
 bundle exec rake rails_app:install  # updates the gem in the test application
-bundle exec rake db                 # recreates the test application's database
+bundle exec rake rails_app:db       # recreates the test application's database
+bundle exec rake rails_app:populate # to create fake data in the test application
 
 bundle exec rake spec               # runs all unit tests
 bundle exec rake cucumber           # runs all integration tests
