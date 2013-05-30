@@ -5,7 +5,7 @@ Version 1.3.0 added recordings and several other things. This guide has a few im
 Generate the new migration and apply it:
 
 ```bash
-rails generate bigbluebutton_rails:install 1.3.0 --migration-only
+bundle exec rails generate bigbluebutton_rails:install 1.3.0 --migration-only
 bundle exec rake db:migrate
 ```
 
@@ -18,7 +18,7 @@ Copy the new locale file [config/locales/en.yml](https://github.com/mconf/bigblu
 Update your views. Version 1.3.0 added several new views for recordings and modified some of the already existent ones. If you wish to replace the old ones you can simply generate the new ones with:
 
 ```bash
-rails generate bigbluebutton_rails:views
+bundle exec rails generate bigbluebutton_rails:views
 ```
 
 Otherwise you'll have to copy the new ones and take a look at the changes in the old ones to make the same thing to your views. Here are some links to help you find out what changed:
