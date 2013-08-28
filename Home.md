@@ -8,16 +8,22 @@ For an overview and more information about how the gem works, see [[How It Works
 
 * [[Migrate to 1.3.0]] (from 1.2.0 to 1.3.0)
 
-### More details:
+### How-Tos:
+
+Important -- _read them if you're using this gem!_
 
 * [[How recordings work]]
 * [[How to: Routes]]
 * [[How to: Generators]]
 * [[How to: Room's permissions and roles]]
+* [[How to: Friendly join URLs]]
+
+Advanced:
+
 * [[How to: Inherit controllers]]
 * [[How to: Integrate with Devise]]
 * [[How to: Integrate with CanCan]]
 
 ### Development and testing:
 
-* [[Testing]] the gem
+* [[Testing the gem]]
