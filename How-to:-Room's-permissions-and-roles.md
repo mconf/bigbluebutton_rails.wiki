@@ -1,4 +1,4 @@
-Two things will be explained in this guide:
+Two things are be explained in this guide:
 
 * How to control who can _join_ a meeting
 * How to control who can _create_ a meeting
@@ -56,4 +56,4 @@ def bigbluebutton_can_create?(room, role)
 end
 ```
 
-Be aware that, depending on your implementation of `bigbluebutton_role`, `role` can be `:moderator` for a user that entered the moderator password when asked for a password (even if it's an anonymous user). So the default implementation of `bigbluebutton_can_create?`, that allows every user that is a moderator to create a room, might not be correct for you. The example above, though, would solve this issue.
+Be aware that, depending on your implementation of `bigbluebutton_role`, `role` can be `:moderator` for a user that entered the moderator password when asked for a password (even if it's an anonymous user). So the default implementation of `bigbluebutton_can_create?`, that allows every user that is a moderator to create a room, might not be correct for you. The implementation in the example above, though, would solve this issue.
