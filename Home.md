@@ -26,4 +26,4 @@ Advanced:
 
 ### Development and testing:
 
-* [[Testing the gem]]
+* [[Testing the gem|Testing]]
