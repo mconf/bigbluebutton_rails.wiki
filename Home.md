@@ -13,6 +13,7 @@ For an overview and more information about how the gem works, see [[How It Works
 Important -- _read them if you're using this gem!_
 
 * [[How recordings work]]
+* [[How meetings work]]
 * [[How to: Routes]]
 * [[How to: Generators]]
 * [[How to: Room's permissions and roles]]
