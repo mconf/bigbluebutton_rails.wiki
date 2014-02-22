@@ -34,6 +34,8 @@ gem 'strong_parameters'
 gem 'resque'
 ```
 
+[Resque](https://github.com/resque/resque) depends on redis, so make sure you install it in your machine as well.
+
 ### Cron job
 
 Check the new [config/schedule.rb](https://github.com/mconf/bigbluebutton_rails/blob/v1.4.0/config/schedule.rb) file and add the new tasks to your application's `schedule.rb`.
