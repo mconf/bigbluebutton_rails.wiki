@@ -1,4 +1,4 @@
-Version 1.3.0 added recordings and several other things. This guide has a few important things that should be considered when migrating to 1.3.0.
+Version 1.3.0 added recordings and several other things.
 
 ### Migration
 
@@ -11,7 +11,7 @@ bundle exec rake db:migrate
 
 ### Locales
 
-Copy the new locale file [config/locales/en.yml](https://github.com/mconf/bigbluebutton_rails/blob/master/config/locales/en.yml) to your application replacing the old one.
+Copy the new locale file [config/locales/en.yml](https://github.com/mconf/bigbluebutton_rails/blob/v1.3.0/config/locales/en.yml) to your application replacing the old one.
 
 ### Views
 
@@ -29,7 +29,7 @@ Otherwise you'll have to copy the new ones and take a look at the changes in the
 
 ### Cron job
 
-BigbluebuttonRails now uses [whenever](https://github.com/javan/whenever) to schedule a cron job that will synchronize the recordings database (read more about it at [[How recordings work]]). You can simply copy the file [config/schedule.rb](https://github.com/mconf/bigbluebutton_rails/blob/master/config/schedule.rb) to your application's `config` directory and add `whenever` to your Gemfile:
+BigbluebuttonRails now uses [whenever](https://github.com/javan/whenever) to schedule a cron job that will synchronize the recordings database (read more about it at [[How recordings work]]). You can simply copy the file [config/schedule.rb](https://github.com/mconf/bigbluebutton_rails/blob/v1.3.0/config/schedule.rb) to your application's `config` directory and add `whenever` to your Gemfile:
 
 ```ruby
 gem 'whenever', :require => false
