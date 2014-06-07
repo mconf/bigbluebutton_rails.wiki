@@ -23,3 +23,7 @@ class CustomRoomsController < Bigbluebutton::RoomsController
   before_filter :authenticate_user!, :except => [:invite, :auth, :running, :external, :external_auth]
 end
 ```
+
+### Example application
+
+[Mconf-Web](https://github.com/mconf/mconf-web) is the most complete implementation of an application that uses this gem (that we know of), so you can always use it as an example. The version of Mconf-Web curerntly in the branch [`branch-v2`](https://github.com/mconf/mconf-web/tree/branch-v2) uses Devise and it is well integrated with BigbluebuttonRails.
