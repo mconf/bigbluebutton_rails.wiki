@@ -32,9 +32,10 @@ Add to your `Gemfile`:
 ```ruby
 gem 'strong_parameters'
 gem 'resque'
+gem 'browser'
 ```
 
-[Resque](https://github.com/resque/resque) depends on redis, so make sure you install it in your machine as well.
+[Resque](https://github.com/resque/resque) depends on redis, so make sure you install it in your server as well.
 
 ### Cron job
 
