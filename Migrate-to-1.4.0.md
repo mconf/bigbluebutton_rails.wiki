@@ -35,8 +35,6 @@ gem 'resque'
 gem 'browser'
 ```
 
-[Resque](https://github.com/resque/resque) depends on redis, so make sure you install it in your server as well.
-
 ### Cron job
 
 Check the new [config/schedule.rb](https://github.com/mconf/bigbluebutton_rails/blob/v1.4.0/config/schedule.rb) file and add the new tasks to your application's `schedule.rb`.
@@ -56,3 +54,10 @@ rake resque:work QUEUE='bigbluebutton_rails'
 ```
 
 You need it in development also if you want to keep track of meetings that happened.
+
+Resque and Resque-scheduler use {redis}[http://redis.io/] to store their data, so you will need it in your server. If you're
+on Ubuntu, you can install it with:
+
+```bash
+apt-get install redis-server
+```
