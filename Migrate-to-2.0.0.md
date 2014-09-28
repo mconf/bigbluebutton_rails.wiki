@@ -1,5 +1,7 @@
 **Note: Version 2.0.0 was not released yet.**
 
+Version 2.0.0 is the first version for Rails 4 and ruby 2. It adds few changes, mostly the use of the `createTime` parameter in join calls and separation of passwords used in API calls from passwords defined by the users. See the [CHANGELOG](https://github.com/mconf/bigbluebutton_rails/blob/master/CHANGELOG.rdoc) for more details.
+
 Use this guide to migrate from 1.4.x to 2.0.0.
 
 ### Migration
