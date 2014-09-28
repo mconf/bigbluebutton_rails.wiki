@@ -1,5 +1,3 @@
-**Note: Version 1.4.0 was not released yet.**
-
 Version 1.4.0 added a registry of meetings, custom advanced options for rooms (`config.xml`) and a few other things. See the [CHANGELOG](https://github.com/mconf/bigbluebutton_rails/blob/master/CHANGELOG.rdoc) for more details.
 
 Use this guide to migrate from 1.3.x to 1.4.0.
