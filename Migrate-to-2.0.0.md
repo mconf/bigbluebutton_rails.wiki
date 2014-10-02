@@ -47,4 +47,6 @@ BigbluebuttonRails now uses [resque-scheduler](https://github.com/resque/resque-
 rake resque:scheduler
 ```
 
+_*TODO:* configure workers_schedule.yml_
+
 Make sure you read the documentation of this gem to learn more about it.
