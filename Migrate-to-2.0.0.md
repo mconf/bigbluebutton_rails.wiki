@@ -9,8 +9,8 @@ Use this guide to migrate from 1.4.x to 2.0.0.
 Generate the new migration and apply it:
 
 ```bash
-bundle exec rails generate bigbluebutton_rails:install 2.0.0 --migration-only
-bundle exec rake db:migrate
+$ bundle exec rails generate bigbluebutton_rails:install 2.0.0 --migration-only
+$ bundle exec rake db:migrate
 ```
 
 ### Locales
@@ -43,10 +43,19 @@ If not in use by your application, you can remove the files:
 
 BigbluebuttonRails now uses [resque-scheduler](https://github.com/resque/resque-scheduler) instead of Whenever to schedule background jobs. You can start it with:
 
-```
-rake resque:scheduler
+```bash
+$ bundle exec rake resque:scheduler
 ```
 
 _*TODO:* configure workers_schedule.yml_
 
 Make sure you read the documentation of this gem to learn more about it.
+
+
+### Update the recordings
+
+The structures in which recordings are stored in the database changed, so we need to fetch recordings again from the web conference servers to update the database. This will happen periodically (check your crontab), but you can do it now to prevent problems.
+
+```bash
+$ bundle exec rake bigbluebutton_rails:recordings:update
+```
