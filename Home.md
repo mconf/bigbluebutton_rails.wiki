@@ -6,8 +6,8 @@ For an overview and more information about how the gem works, see [[How It Works
 
 ### Migration:
 
-* [[Migrate to 1.3.0]] (from 1.2.0 to 1.3.0)
 * [[Migrate to 1.4.0]] (from 1.3.0 to 1.4.0)
+* [[Migrate to 1.3.0]] (from 1.2.0 to 1.3.0)
 
 ### How-Tos:
 
@@ -20,11 +20,12 @@ Important -- _read them if you're using this gem!_
 * [[How to: Room's permissions and roles]]
 * [[How to: Friendly join URLs]]
 
-Advanced:
+More details:
 
 * [[How to: Inherit controllers]]
 * [[How to: Integrate with Devise]]
 * [[How to: Integrate with CanCan]]
+* [[Server configurations]]
 
 ### Development and testing:
 
