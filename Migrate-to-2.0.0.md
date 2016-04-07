@@ -1,5 +1,3 @@
-**Note: Version 2.0.0 was not released yet.**
-
 Version 2.0.0 is the first version for Rails 4 and ruby 2. It adds few changes, mostly the use of the `createTime` parameter in join calls and separation of passwords used in API calls from passwords defined by the users. See the [CHANGELOG](https://github.com/mconf/bigbluebutton_rails/blob/master/CHANGELOG.rdoc) for more details.
 
 Use this guide to migrate from 1.4.x to 2.0.0.
@@ -41,16 +39,17 @@ If not in use by your application, you can remove the files:
 
 ### Resque-scheduler
 
-BigbluebuttonRails now uses [resque-scheduler](https://github.com/resque/resque-scheduler) instead of Whenever to schedule background jobs. You can start it with:
+BigbluebuttonRails now uses [resque-scheduler](https://github.com/resque/resque-scheduler) instead of Whenever to schedule background jobs.
+
+This gem usually reads the schedule of workers from a `yml` file. This file can be put at `config/workers_schedule.yml`, for example. If you don't have it in your application, create it, and then add the contents of [config/resque/workers_schedule.yml](https://github.com/mconf/bigbluebutton_rails/blob/v2.0.0/config/resque/workers_schedule.yml) to it.
+
+Make sure you read the documentation of `resque-scheduler` to see how to load the schedule file into the gem.
+
+Then you can start the scheduler with:
 
 ```bash
 $ bundle exec rake resque:scheduler
 ```
-
-_*TODO:* configure workers_schedule.yml_
-
-Make sure you read the documentation of this gem to learn more about it.
-
 
 ### Update the recordings
 
