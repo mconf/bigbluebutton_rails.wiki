@@ -6,6 +6,7 @@ For an overview and more information about how the gem works, see [[How It Works
 
 ### Migration:
 
+* [[Migrate to 2.0.0]] (from 1.4.0 to 2.0.0)
 * [[Migrate to 1.4.0]] (from 1.3.0 to 1.4.0)
 * [[Migrate to 1.3.0]] (from 1.2.0 to 1.3.0)
 
