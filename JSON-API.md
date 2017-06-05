@@ -5,6 +5,8 @@ BigbluebuttonRails includes a json API to allow external access to resources in 
 
 The API follows the conventions described by [jsonapi.org](http://jsonapi.org/).
 
+By default all API methods are located under the endpoint `/api/conference`. This can be easily changed by the application that uses the gem when calling `bigbluebutton_api_routes` in its `config/routes.rb`.
+
 ## Available methods
 
 ### `GET rooms.json`
