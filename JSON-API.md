@@ -7,7 +7,7 @@ The API follows the conventions described by [jsonapi.org](http://jsonapi.org/).
 
 ## Available methods
 
-### Room list: `GET rooms.json`
+### `GET rooms.json`
 
 Returns a list of rooms available.
 
@@ -93,7 +93,7 @@ Returns a list of rooms available.
 
 
 
-### Rooms is running: `GET rooms/:id/running.json`
+### `GET rooms/:id/running.json`
 
 Checks if a room is currently running.
 
@@ -125,7 +125,7 @@ Checks if a room is currently running.
 
 
 
-### Room join: `POST rooms/:id/join.json`
+### `POST rooms/:id/join.json`
 
 Fetches the link to join a conference as a guest. Will only work if the room is already running.
 
