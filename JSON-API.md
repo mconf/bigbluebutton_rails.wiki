@@ -218,4 +218,18 @@ Fetches the link to join a conference as a guest. Will only work if the room is 
 }
 ```
 
+#### Invalid pagination
+
+```json
+{
+   "errors":[
+      {
+         "status":"400",
+         "title":"Invalid pagination parameters",
+         "detail":"One or more pagination parameters are wrong"
+      }
+   ]
+}
+```
+
 
