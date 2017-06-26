@@ -20,12 +20,14 @@ Returns a list of rooms available.
 | `sort` | No | Sort the results. Available options: `name`, `activity` (for inverse order, use `-name`). Default: `name`. |
 | `page[size]` | No | The number of results to return in a "page" of results. Default: 10. |
 | `page[number]` | No | The number of the page to be returned. Default: 1. |
+| `filter[terms]` | No | A list of terms separated by commas (`,`) to filter the results. Will match against the name and the URL of the room and return the results ordered by number of matches. |
 
 #### Examples:
 
 * `http://localhost:3000/api/conference/rooms.json?sort=activity`
 * `http://localhost:3000/api/conference/rooms.json?sort=-name&page[size]=1`
 * `http://localhost:3000/api/conference/rooms.json?sort=activity&page[size]=3&page[number]=2`
+* `http://localhost:3000/api/conference/rooms.json?filter[terms]=english,languages`
 
 #### Response example:
 
