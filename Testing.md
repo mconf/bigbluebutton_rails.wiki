@@ -4,16 +4,17 @@ The **unit tests** use rspec and are found the folder `spec/`. You don't need a 
 
 The **integration tests** use cucumber (and rspec) and are found under the folder `spec/rails_app/features/`. In this case you need a real server to run them. This server also needs support to the Android mobile client (see below why).
 
+Tests are run using [docker-compose](https://docs.docker.com/compose/), for more details check the `docker-compose.yml` file. You can of course run them without Docker if you need/want to, just copy the configurations from the docker files and run the commands directly on your machine.
+
 There are rake tasks to run the tests:
 
 ```bash
-bundle exec rake rails_app:install  # updates the gem in the test application
-bundle exec rake rails_app:db       # recreates the test application's database
-bundle exec rake rails_app:populate # to create fake data in the test application
+docker-compose run test rake rails_app:install  # updates the gem in the test application
+docker-compose run test rake rails_app:db       # recreates the test application's database
 
-bundle exec rake spec               # runs all unit tests
-bundle exec rake cucumber           # runs all integration tests
-bundle exec rake                    # runs everything
+docker-compose run test rake spec               # runs all unit tests
+docker-compose run test rake cucumber           # runs all integration tests
+docker-compose run test rake                    # runs everything
 ```
 
 ### Integration tests
@@ -43,7 +44,7 @@ servers:
 Then run the following command:
 
 ```bash
-bundle exec cucumber SERVER=test-server-08 --tags ~@wip
+docker-compose run test cucumber SERVER=test-server-08 --tags ~@wip
 ```
 
 In cucumber these "tests" are called features. The command above will run all features except those tagged with @wip (that are still being developed). And it's going to use the server `test-server-08`.
@@ -51,8 +52,8 @@ In cucumber these "tests" are called features. The command above will run all fe
 Using the task in our rakefile, these tags will already be pre-configured. You can simply specify the server you want to use. For example:
 
 ```bash
-bundle exec rake SERVER=test-bbb071a
-bundle exec rake SERVER=test-bbb08
+docker-compose run test rake SERVER=test-bbb071a
+docker-compose run test rake SERVER=test-bbb08
 ```
 
 ### Integration tests: bot
