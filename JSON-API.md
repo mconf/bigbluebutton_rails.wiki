@@ -7,6 +7,28 @@ The API follows the conventions described by [jsonapi.org](http://jsonapi.org/).
 
 By default all API methods are located under the endpoint `/api/conference`. This can be easily changed by the application that uses the gem when calling `bigbluebutton_api_routes` in its `config/routes.rb`.
 
+## Authentication
+
+By default, the API will reject all requests until you set up the authentication. To do so, set a value to ` BigbluebuttonRails.configuration.api_secret`.
+
+There are three options:
+
+* Leave it as `nil` to disable the API.
+* Set it to an empty string to disable authentication and allow all API requests;
+* Set it to any non empty string to enable authentication.
+
+After setting a value to the `api_secret`, this value should be passed in the HTTP header `Authorization` in all API calls. The header should follow the format (assuming "123456789abc" is the value set in `api_secret`):
+
+```http
+Authorization: Bearer 123456789abc
+```
+
+In curl this can be done with, for example:
+
+```bash
+curl -X GET "http://localhost:3000/api/conference/rooms.json" -H "Authorization: Bearer 123456789abc"
+```
+
 ## Available methods
 
 ### `GET rooms.json`
